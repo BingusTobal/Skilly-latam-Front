@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../context/AuthContext'
 import Icon from './Icon'
@@ -41,12 +41,15 @@ function PanelLink({ tipo, onClick }) {
 }
 
 function BtnSalir({ cerrarSesion, onClick, className = '' }) {
+  const navigate = useNavigate()
+
   return (
     <button
       type="button"
       onClick={() => {
         onClick?.()
         cerrarSesion()
+        navigate('/')
       }}
       className={`inline-flex items-center justify-center rounded-[10px] border border-line px-4 py-2 text-[0.85rem] font-semibold text-ink-2 transition hover:border-ink-3 hover:text-ink ${className}`}
     >

@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 
 import { useAuth } from '../context/AuthContext'
+import { destinoPorTipo } from '../lib/rutas'
 
 export default function RutaProtegida({ tipos }) {
   const { usuario, cargando } = useAuth()
@@ -15,11 +16,7 @@ export default function RutaProtegida({ tipos }) {
   }
 
   if (tipos && !tipos.includes(usuario.tipo)) {
-    return (
-      <p className="p-8 text-center text-sm text-red-600">
-        No tienes permiso para ver esta sección.
-      </p>
-    )
+    return <Navigate to={destinoPorTipo(usuario.tipo)} replace />
   }
 
   return <Outlet />

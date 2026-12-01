@@ -6,12 +6,7 @@ import Alerta from '../../components/Alerta'
 import Icon from '../../components/Icon'
 import { Boton, Campo, Card, Input } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
-
-function destinoPorTipo(tipo) {
-  if (tipo === 'profesional') return '/profesional/servicios'
-  if (tipo === 'admin') return '/admin'
-  return '/catalogo'
-}
+import { destinoPorTipo, destinoSeguro } from '../../lib/rutas'
 
 const TABS = [
   ['login', 'Iniciar sesión'],
@@ -43,7 +38,7 @@ export default function LoginRegistro() {
     setEnviando(true)
     try {
       const usuario = await iniciarSesion(login.email, login.password)
-      navigate(location.state?.desde || destinoPorTipo(usuario.tipo), { replace: true })
+      navigate(destinoSeguro(location.state?.desde, usuario.tipo), { replace: true })
     } catch (err) {
       setError(mensajeDeError(err))
     } finally {
